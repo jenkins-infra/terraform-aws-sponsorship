@@ -4,11 +4,11 @@
 ami_ids:
   ubuntu:
     22.04:
-      amd64: ami-0c052dca7ac8b745d
-      arm64: ami-039ed89e246e2069a
+      amd64: ami-02927e7b85ed6bc4c
+      arm64: ami-08540f1b47d6dd6f2
   windows:
     2025:
-      amd64: ami-0a021b7d1a6384c18
+      amd64: ami-011e8c982faccaf09
 ci.jenkins.io:
   # TODO: track with updatecli
   acp_url: http://k8s-artifact-artifact-3d1949c260-a3739c22ffe2d924.elb.us-east-2.amazonaws.com:8080/ # Mandatory trailing slash!
