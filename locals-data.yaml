@@ -72,7 +72,7 @@ cijenkinsio-agents-2:
   # Tracked by updatecli from AWS EKS addon versions
   eks_addons:
     coredns: v1.14.7-eksbuild.42
-    kube_proxy: v1.35.3-eksbuild.69
+    kube_proxy: v1.35.3-eksbuild.75
     vpc_cni: v1.23.3-eksbuild.3
     aws_ebs_csi_driver: v1.69.0-eksbuild.1
     aws_s3_csi_driver: v1.15.0-eksbuild.1
