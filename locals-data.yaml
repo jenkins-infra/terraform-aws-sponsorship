@@ -4,7 +4,7 @@
 ami_ids:
   ubuntu:
     22.04:
-      amd64: ami-0cb7d915f4fd6baf0
+      amd64: ami-05a00f7ebdb2b10ff
       arm64: ami-0f0686d9319924683
   windows:
     2025:
