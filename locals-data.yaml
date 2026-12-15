@@ -8,7 +8,7 @@ ami_ids:
       arm64: ami-0c4b09e0d8339af90
   windows:
     2025:
-      amd64: ami-0b7f5d4d0326dd130
+      amd64: ami-09a396424dcdd2fa2
 ci.jenkins.io:
   # TODO: track with updatecli
   acp_url: http://k8s-artifact-artifact-3d1949c260-a3739c22ffe2d924.elb.us-east-2.amazonaws.com:8080/ # Mandatory trailing slash!
