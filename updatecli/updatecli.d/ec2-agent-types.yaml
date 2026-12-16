@@ -1,0 +1,57 @@
+---
+name: Synchronize EC2 agent types from locals-data.yaml
+
+scms:
+  default:
+    kind: github
+    spec:
+      user: "{{ .github.user }}"
+      email: "{{ .github.email }}"
+      owner: "{{ .github.owner }}"
+      repository: "{{ .github.repository }}"
+      token: "{{ requiredEnv .github.token }}"
+      branch: "{{ .github.branch }}"
+
+sources:
+  getEc2agentTypes:
+    kind: shell
+    spec:
+      command: |
+        yq -o=yaml '
+          .ami_ids
+          | to_entries
+          | map(
+              .key as $os |
+              .value
+              | to_entries
+              | map(
+                  .key as $version |
+                  .value
+                  | keys
+                  | map("\($os)-\($version)-\(.)")
+                )
+              | flatten
+            )
+          | flatten
+          | sort
+        ' locals-data.yaml
+
+targets:
+  ec2agentTypes:
+    sourceid: getEc2agentTypes
+    name: Update EC2 agent types
+    kind: yaml
+    scmid: default
+    spec:
+      file: updatecli/values.yaml
+      key: $.ec2agentTypes
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    title: "chore(updatecli/values): Synchronize EC2 agent types"
+    spec:
+      labels:
+        - updatecli
+        - agent-types
