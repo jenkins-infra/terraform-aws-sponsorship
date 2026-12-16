@@ -6,6 +6,9 @@ ami_ids:
     22.04:
       amd64: ami-041755d56fd04f65b
       arm64: ami-01321812eda26d535
+    26.04:
+      amd64: ami-04d86b34ff7873297
+      arm64: ami-0f852d6119c60701a
   windows:
     2025:
       amd64: ami-089fefbf8c21c33f2
@@ -48,6 +51,42 @@ ci.jenkins.io:
       jdks: ["21"]
       max_size: 5
       os_version: 22.04
+      os: ubuntu
+      pricing_types: ["spot"]
+    ubuntu_26.04:
+      instance_types:
+        spot: ["r8id.xlarge", "m8id.xlarge", "r5ad.xlarge", "r5dn.xlarge"]
+        ondemand: ["m5ad.xlarge", "r8id.xlarge", "m8id.xlarge", "r5ad.xlarge", "r5dn.xlarge"]
+      jdks: ["21"]
+      max_size: 50
+      os_version: 26.04
+      os: ubuntu
+      pricing_types: ["spot", "ondemand"]
+    ubuntu_26.04_arm64:
+      architecture: arm64
+      instance_types:
+        spot: ["m7gd.xlarge", "m8gd.xlarge", "r7gd.xlarge", "r8gd.xlarge"]
+        # ondemand: ["m6gd.xlarge","m7gd.xlarge", "r6gd.xlarge", "m8gd.xlarge"]
+      jdks: ["21"]
+      max_size: 50
+      os_version: 26.04
+      os: ubuntu
+      pricing_types: ["spot"] #, "ondemand"]
+    ubuntu_26.04-highmem:
+      instance_types:
+        spot: ["m8id.2xlarge", "m7gd.2xlarge", "m5ad.2xlarge"]
+        ondemand: ["m5ad.2xlarge", "r8id.2xlarge", "m8id.2xlarge", "r5ad.2xlarge", "r5dn.2xlarge"]
+      jdks: ["21"]
+      max_size: 50
+      os_version: 26.04
+      os: ubuntu
+      pricing_types: ["spot", "ondemand"]
+    ubuntu_26.04-infratest:
+      instance_types:
+        spot: ["r8id.xlarge", "m8id.xlarge", "r5ad.xlarge", "r5dn.xlarge"]
+      jdks: ["21"]
+      max_size: 5
+      os_version: 26.04
       os: ubuntu
       pricing_types: ["spot"]
     windows_2025:
