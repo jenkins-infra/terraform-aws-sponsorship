@@ -1,4 +1,5 @@
 ---
+{{- $ec2agentTypes := list "ubuntu-22.04-amd64" "ubuntu-22.04-arm64" "windows-2025-amd64" }}
 name: Bump AWS agent AMI IDs in terraform-aws-sponsorship/locals-data.yaml
 
 scms:
@@ -23,7 +24,7 @@ sources:
       token: "{{ requiredEnv .github.token }}"
       username: "{{ .github.username }}"
 
-{{ range $agentType := .ec2agentTypes }}
+{{ range $agentType := $ec2agentTypes }}
   {{- $parts := splitList "-" $agentType }}
   {{- $osName := index $parts 0 }}
   {{- $osVersion := index $parts 1 }}
@@ -44,7 +45,7 @@ sources:
 {{ end }}
 
 targets:
-{{ range $agentType := .ec2agentTypes }}
+{{ range $agentType := $ec2agentTypes }}
   {{- $parts := splitList "-" $agentType }}
   {{- $osName := index $parts 0 }}
   {{- $osVersion := index $parts 1 }}
@@ -68,6 +69,6 @@ actions:
       labels:
         - dependencies
         - ami
-        {{- range $agentType := .ec2agentTypes }}
+        {{- range $agentType := $ec2agentTypes }}
         - {{ $agentType }}
         {{- end }}

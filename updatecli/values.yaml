@@ -5,7 +5,3 @@ github:
   branch: "main"
   owner: "jenkins-infra"
   repository: "terraform-aws-sponsorship"
-ec2agentTypes:
-  - ubuntu-22.04-amd64
-  - ubuntu-22.04-arm64
-  - windows-2025-amd64
