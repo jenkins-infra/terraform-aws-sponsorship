@@ -17,7 +17,7 @@ sources:
     kind: shell
     spec:
       command: |
-        yq -o=yaml '
+        yq -r '
           .ami_ids
           | to_entries
           | map(
@@ -34,17 +34,22 @@ sources:
             )
           | flatten
           | sort
+          | map("\"" + . + "\"")
+          | join(" ")
         ' locals-data.yaml
 
 targets:
   ec2agentTypes:
     sourceid: getEc2agentTypes
-    name: Update EC2 agent types
-    kind: yaml
+    name: Update EC2 agent types in AMI manifest
+    kind: file
     scmid: default
     spec:
-      file: updatecli/values.yaml
-      key: $.ec2agentTypes
+      file: updatecli/updatecli.d/ec2-agents-ami.yaml
+      matchpattern: 'ec2agentTypes := list .*'
+    transformers:
+      - addprefix: 'ec2agentTypes := list '
+      - addsuffix: ' }}'
 
 actions:
   default:
