@@ -23,73 +23,41 @@ sources:
       token: "{{ requiredEnv .github.token }}"
       username: "{{ .github.username }}"
 
-  ubuntu2204amd64:
+{{ range $agentType := .ec2agentTypes }}
+  {{- $parts := splitList "-" $agentType }}
+  {{- $osName := index $parts 0 }}
+  {{- $osVersion := index $parts 1 }}
+  {{- $architecture := index $parts 2 }}
+  get_{{ $agentType }}:
     kind: aws/ami
-    dependson: [packerImageVersion]
+    name: Get {{ $agentType }} AMI ID
     spec:
       region: us-east-2
       sortby: creationDateDesc
       filters:
         - name: "name"
-          values: "jenkins-agent-ubuntu-22.04-amd64-*"
+          values: "jenkins-agent-{{ $agentType }}-*"
         - name: "tag:build_type"
           values: "prod"
         - name: "tag:version"
           values: '{{ source "packerImageVersion" }}'
-
-  ubuntu2204arm64:
-    kind: aws/ami
-    dependson: [packerImageVersion]
-    spec:
-      region: us-east-2
-      sortby: creationDateDesc
-      filters:
-        - name: "name"
-          values: "jenkins-agent-ubuntu-22.04-arm64-*"
-        - name: "tag:build_type"
-          values: "prod"
-        - name: "tag:version"
-          values: '{{ source "packerImageVersion" }}'
-
-  windows2025amd64:
-    kind: aws/ami
-    dependson: [packerImageVersion]
-    spec:
-      region: us-east-2
-      sortby: creationDateDesc
-      filters:
-        - name: "name"
-          values: "jenkins-agent-windows-2025-amd64-*"
-        - name: "tag:build_type"
-          values: "prod"
-        - name: "tag:version"
-          values: '{{ source "packerImageVersion" }}'
+{{ end }}
 
 targets:
-  ubuntu2204amd64:
-    sourceid: ubuntu2204amd64
-    name: Update Ubuntu 22.04 amd64 AMI ID
+{{ range $agentType := .ec2agentTypes }}
+  {{- $parts := splitList "-" $agentType }}
+  {{- $osName := index $parts 0 }}
+  {{- $osVersion := index $parts 1 }}
+  {{- $architecture := index $parts 2 }}
+  update_{{ $agentType }}:
+    sourceid: get_{{ $agentType }}
+    name: Update {{ $agentType }} AMI ID
     kind: yaml
     spec:
       file: locals-data.yaml
-      key: $.ami_ids.ubuntu.'22.04'.amd64
+      key: $.ami_ids.{{ $osName }}.'{{ $osVersion }}'.{{ $architecture }}
     scmid: default
-  ubuntu2204arm64:
-    sourceid: ubuntu2204arm64
-    name: Update Ubuntu 22.04 arm64 AMI ID
-    kind: yaml
-    spec:
-      file: locals-data.yaml
-      key: $.ami_ids.ubuntu.'22.04'.arm64
-    scmid: default
-  windows2025amd64:
-    sourceid: windows2025amd64
-    name: Update Windows 2025 amd64 AMI ID
-    kind: yaml
-    spec:
-      file: locals-data.yaml
-      key: $.ami_ids.windows.'2025'.amd64
-    scmid: default
+{{ end }}
 
 actions:
   default:
@@ -100,3 +68,6 @@ actions:
       labels:
         - dependencies
         - ami
+        {{- range $agentType := .ec2agentTypes }}
+        - {{ $agentType }}
+        {{- end }}
