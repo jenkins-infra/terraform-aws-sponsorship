@@ -18,21 +18,17 @@ sources:
     spec:
       command: |
         yq -r '
-          .ami_ids
-          | to_entries
-          | map(
-              .key as $os |
-              .value
-              | to_entries
-              | map(
-                  .key as $version |
-                  .value
-                  | keys
-                  | map("\($os)-\($version)-\(.)")
-                )
-              | flatten
-            )
-          | flatten
+          [
+            .ami_ids
+            | to_entries[]
+            | .key as $os
+            | .value
+            | to_entries[]
+            | .key as $version
+            | .value
+            | keys[]
+            | "\($os)-\($version)-\(.)"
+          ]
           | sort
           | map("\"" + . + "\"")
           | join(" ")
