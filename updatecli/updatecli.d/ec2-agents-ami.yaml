@@ -1,5 +1,5 @@
 ---
-{{- $ec2agentTypes := list "ubuntu-22.04-amd64" "ubuntu-22.04-arm64" "ubuntu-26.04-amd64" "ubuntu-26.04-arm64" "windows-2025-amd64" }}
+{{- $ec2agentTypes := list "ubuntu-26.04-amd64" "ubuntu-26.04-arm64" "windows-2025-amd64" }}
 name: Bump AWS agent AMI IDs in terraform-aws-sponsorship/locals-data.yaml
 
 scms:
