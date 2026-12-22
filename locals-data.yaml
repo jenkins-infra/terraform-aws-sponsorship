@@ -4,7 +4,7 @@
 ami_ids:
   ubuntu:
     26.04:
-      amd64: ami-070b6d0c1deacf25f
+      amd64: ami-01373b7fb167b3d5b
       arm64: ami-060539e82e5efcae9
   windows:
     2025:
