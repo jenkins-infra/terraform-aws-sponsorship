@@ -29,6 +29,11 @@ sources:
       region: us-east-2
       addon: aws-mountpoint-s3-csi-driver
       kubernetesversion: '{{ source "getClusterKubernetesVersion" }}'
+      # Must stay on 1.x until the S3 CSI controller supports tolerations
+      # https://github.com/aws/containers-roadmap/issues/2676
+      versionfilter:
+        kind: semver
+        pattern: "^1.0.0-0"
 
 targets:
   upgradeAwsS3CsiDriverVersion:
