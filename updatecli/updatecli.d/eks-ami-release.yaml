@@ -21,25 +21,16 @@ sources:
       path: module.cijenkinsio_agents_2.kubernetes_version
 
   getLatestAmiReleaseVersion:
-    kind: shell
+    kind: aws/eksami
     name: Retrieve the ami_release_version version for Kubernetes {{ source "getClusterKubernetesVersion" }}
     dependson:
       - getClusterKubernetesVersion
     spec:
-      command: |
-        set -eux
-        release_version=$(aws ssm get-parameters-by-path \
-          --path "/aws/service/eks/optimized-ami/{{ source "getClusterKubernetesVersion" }}/" \
-          --recursive \
-          --query "Parameters[?contains(Name, 'amazon-linux-2023/arm64/standard/recommended')].Value" \
-          --region us-east-2 \
-          --output json | jq -r '.[0] | fromjson | .release_version')
-        test -n "$release_version"
-        echo "$release_version"
-      environments:
-        - name: PATH
-        - name: AWS_ACCESS_KEY_ID
-        - name: AWS_SECRET_ACCESS_KEY
+      region: us-east-2
+      kubernetesversion: '{{ source "getClusterKubernetesVersion" }}'
+      architecture: arm64
+      variant: standard
+      output: releaseversion
 
 targets:
   upgradeAMIVersion:
